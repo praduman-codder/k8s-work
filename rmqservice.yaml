@@ -1,0 +1,12 @@
+kind: Service 
+apiVersion: v1 
+metadata:
+  name: vpromq01
+spec:
+  ports:
+    - port: 5672           #conatiner port exposed
+      targetPort: vprormq-port
+      protocol: TCP      # pods port
+  selector: 
+    app: vprormq       # apply this service to any pods which has the specific labels
+  type: ClusterIP   

@@ -1,0 +1,13 @@
+kind: Service 
+apiVersion: v1 
+metadata:
+  name: vproapp-service
+spec:
+  ports:
+    - port: 8080          #conatiner port exposed
+      targetPort: 8080
+      protocol: TCP      # pods port
+  selector: 
+    app: vproapp     # apply this service to any pods which has the specific labels
+  type: ClusterIP          # specifies the service type i.e. ClusterIP or nodeIP
+

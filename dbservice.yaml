@@ -1,0 +1,13 @@
+kind: Service 
+apiVersion: v1 
+metadata:
+  name: vprodb
+spec:
+  ports:
+    - port: 3306           #conatiner port exposed
+      targetPort: vprodb-port
+      protocol: TCP      # pods port
+  selector: 
+    app: vprodb       # apply this service to any pods which has the specific labels
+  type: ClusterIP          # specifies the service type i.e. ClusterIP or nodeIP
+

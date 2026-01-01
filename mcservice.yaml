@@ -1,0 +1,13 @@
+kind: Service 
+apiVersion: v1 
+metadata:
+  name: vprocache01
+spec:
+  ports:
+    - port: 11211          #conatiner port exposed
+      targetPort: vpromc-port
+      protocol: TCP      # pods port
+  selector: 
+    app: vpromc      # apply this service to any pods which has the specific labels
+  type: ClusterIP          # specifies the service type i.e. ClusterIP or nodeIP
+
